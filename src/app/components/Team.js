@@ -225,7 +225,7 @@ export default function Team() {
           </div>
 
           {/* Grid sa slikama */}
-          <div className="team-grid grid grid-cols-3 gap-4 sm:gap-8 max-w-6xl mx-auto mt-8 sm:mt-12">
+          <div className="team-grid grid grid-cols-2 gap-4 sm:gap-8 max-w-6xl mx-auto mt-8 sm:mt-12">
             {/* Dragana Opsenica */}
             <div className={`relative transform transition-all duration-1000 ease-out ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
@@ -241,23 +241,6 @@ export default function Team() {
               </div>
               <h3 className="team-member-name font-medium text-xs sm:text-sm md:text-base mb-1">Dragana Opsenica</h3>
               <p className="team-member-title font-normal text-[10px] sm:text-xs md:text-sm opacity-80">Osnivačica salona</p>
-            </div>
-
-            {/* Milica Jovanović */}
-            <div className={`relative transform transition-all duration-1000 ease-out ${
-              isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-            }`} style={{ transitionDelay: '600ms' }}>
-              <div className="team-frame w-[216px] h-[216px] relative mx-auto flex items-center justify-center">
-                <Image
-                  src="/workers/slika02.png"
-                  alt="Milica Jovanović"
-                  width={216}
-                  height={216}
-                  className="team-image shadow-lg"
-                />
-              </div>
-              <h3 className="team-member-name font-medium text-xs sm:text-sm md:text-base mb-1">Milica Jovanović</h3>
-              <p className="team-member-title font-normal text-[10px] sm:text-xs md:text-sm opacity-80">Frizerski specijalista</p>
             </div>
 
             {/* Slavica Bavaričić */}
