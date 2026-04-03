@@ -1,82 +1,97 @@
-import Image from 'next/image';
+import Image from "next/image";
 
-// Podaci za cenovnik
+// Pricing data
 const pricingData = [
   {
-    title: 'Šišanje i Feniranje',
+    title: "Šišanje i Feniranje",
     items: [
-      { name: 'Žensko dečije (do 4 godine)', price: '700 RSD' },
-      { name: 'Muško', price: '650 RSD' },
-      { name: 'Žensko', price: '800/1000/1300/— RSD' },
-      { name: 'Feniranje', price: '700/800/1000/1200 RSD' },
+      { name: "Žensko dečije (do 4 godine)", price: "800 RSD" },
+      { name: "Muško", price: "800 RSD" },
+      { name: "Žensko", price: "1000/1300/1500/— RSD" },
+      { name: "Feniranje", price: "800/1000/1200/1400 RSD" },
     ],
   },
   {
-    title: 'Pramenovi',
+    title: "Pramenovi",
     items: [
-      { name: 'Pramenovi Kapa', price: '2500/3000/3800/— RSD' },
-      { name: 'Pramenovi 1 Boja', price: '3200/4000/5000/6000 RSD' },
-      { name: 'Pramenovi 2 Boje', price: '3600/4600/5600/7000 RSD' },
-      { name: 'Pramenovi 3 Boje', price: '4000/5000/6200/7200 RSD' },
+      { name: "Pramenovi Kapa", price: "3000/3500/4500/— RSD" },
+      { name: "Pramenovi 1 Boja", price: "4000/5000/6000/7000 RSD" },
+      { name: "Pramenovi 2 Boje", price: "4600/5600/6600/8000 RSD" },
+      { name: "Pramenovi 3 Boje", price: "5000/6000/7500/8500 RSD" },
     ],
   },
   {
-    title: 'Farbanje i Preliv',
+    title: "Farbanje i Preliv",
     items: [
-      { name: 'Farbanje Izrastka sa Feniranjem', price: '2500/2800/3000/3700 RSD' },
-      { name: 'Doplata za izrazito dugu/gustu kosu', price: '1200 RSD' },
-      { name: 'Usluga Farbanja', price: '700/—/900/— RSD' },
-      { name: 'Preliv', price: '1400/2000/2400/— RSD' },
+      {
+        name: "Farbanje Izrastka sa Feniranjem",
+        price: "3000/3300/3500/4000 RSD",
+      },
+      { name: "Doplata za izrazito dugu/gustu kosu", price: "1200 RSD" },
+      { name: "Usluga Farbanja (Sve dužine)", price: "1000 RSD" },
+      { name: "Preliv", price: "2000/3000/3500/— RSD" },
     ],
   },
   {
-    title: 'Lokne, Pletenice i Tretmani',
+    title: "Lokne, Pletenice i Tretmani",
     items: [
-      { name: 'Lokne sa Kupom (bez pranja)', price: '—/1400/1800/2000 RSD' },
-      { name: 'Pranje i Sušenje Kose - Žensko duga', price: '650 RSD' },
-      { name: 'Pranje i Sušenje Kose - Muško', price: '250 RSD' },
-      { name: 'Gužvanje', price: '750 RSD' },
-      { name: 'Pletenice - Sitne/Krupne', price: '350/450/—/— RSD' },
-      { name: 'Svečane Frizure (bez pranja)', price: '—/2000/2500/3000 RSD' },
-      { name: 'Frizura za mladu', price: '—/3300/3800/— RSD' },
-      { name: 'Rep', price: '2500 RSD' },
-      { name: 'Lokne sa Peglom (bez pranja)', price: '—/1400/1500/2000 RSD' },
-      { name: 'Talasi - Krepovanje', price: '2000 RSD' },
-      { name: 'Talasi', price: '—/1000/1300/1700 RSD' },
-      { name: 'Tretman 1', price: '1100 RSD' },
-      { name: 'Tretman 2', price: '1400 RSD' },
-      { name: 'Tretman (perut)', price: '1000 RSD' },
-      { name: 'Ampula', price: '500 RSD' },
-      { name: 'Pakovanje', price: '500 RSD' },
-      { name: 'Preliv - Toniranje', price: '600 RSD' },
-      { name: 'Peglanje (bez pranja)', price: '1000 RSD' },
-      { name: 'Šiške', price: '200 RSD' },
-      { name: 'Balajaž', price: '—/7500/9000/10000 RSD' },
-      { name: 'Blajhanje (Skidanje Boje)', price: '2300/4500/6500/9000 RSD' },
-      { name: 'Doplata za farbanje', price: '1200 RSD' },
+      { name: "Lokne sa Kupom (bez pranja)", price: "—/1600/2000/2500 RSD" },
+      { name: "Pranje i Sušenje Kose - Žensko duga", price: "750 RSD" },
+      { name: "Pranje i Sušenje Kose - Muško", price: "350 RSD" },
+      { name: "Gužvanje", price: "850 RSD" },
+      { name: "Pletenice - Sitne/Krupne", price: "450/550/—/— RSD" },
+      { name: "Svečane Frizure (bez pranja)", price: "—/2500/3000/3500 RSD" },
+      { name: "Frizura za mladu", price: "—/4000/4500/— RSD" },
+      { name: "Rep", price: "3000 RSD" },
+      { name: "Lokne sa Peglom (bez pranja)", price: "—/1600/2000/2500 RSD" },
+      { name: "Talasi - Krepovanje", price: "2500 RSD" },
+      { name: "Talasi", price: "—/1300/1500/2000 RSD" },
+      { name: "Tretman 1", price: "1400 RSD" },
+      { name: "Tretman 2", price: "1600 RSD" },
+      { name: "Tretman (perut)", price: "1300 RSD" },
+      { name: "Ampula", price: "600 RSD" },
+      { name: "Pakovanje", price: "500 RSD" },
+      { name: "Preliv - Toniranje", price: "1000 RSD" },
+      { name: "Peglanje (bez pranja)", price: "1000 RSD" },
+      { name: "Šiške", price: "300 RSD" },
+      { name: "Balajaž", price: "—/8500/10500/12000 RSD" },
+      { name: "Blajhanje (Skidanje Boje)", price: "2500/5000/7000/10000 RSD" },
+      { name: "Doplata za farbanje", price: "1200 RSD" },
     ],
   },
 ];
 
-// Komponenta za jedan red
+// Component for a single row
 const PriceRow = ({ name, price, isHeader = false }) => (
-  <div className={`flex items-center gap-1 ${isHeader ? 'mb-0.5 font-semibold' : 'mb-0.5'}`}>
+  <div
+    className={`flex items-center gap-1 ${isHeader ? "mb-0.5 font-semibold" : "mb-0.5"}`}
+  >
     <span
-      className={isHeader ? 'w-0' : 'flex-none max-w-[55%] xs:max-w-[60%] sm:max-w-[50%] md:max-w-[40%] text-[10px] xs:text-xs sm:text-sm md:text-base whitespace-normal break-words'}
+      className={
+        isHeader
+          ? "w-0"
+          : "flex-none max-w-[55%] xs:max-w-[60%] sm:max-w-[50%] md:max-w-[40%] text-[10px] xs:text-xs sm:text-sm md:text-base whitespace-normal break-words"
+      }
     >
       {name}
     </span>
-    <span className={`flex-1 min-w-[5px] mx-0.5 xs:mx-1 sm:mx-2 md:mx-3 ${isHeader ? '' : 'border-b border-dotted border-white'}`}></span>
-    <span className={`flex-none text-right text-[10px] xs:text-xs sm:text-sm md:text-base`}>
+    <span
+      className={`flex-1 min-w-[5px] mx-0.5 xs:mx-1 sm:mx-2 md:mx-3 ${isHeader ? "" : "border-b border-dotted border-white"}`}
+    ></span>
+    <span
+      className={`flex-none text-right text-[10px] xs:text-xs sm:text-sm md:text-base`}
+    >
       {price}
     </span>
   </div>
 );
 
-// Komponenta za sekciju
+// Component for a section
 const PricingSection = ({ title, items }) => (
   <div>
-    <h3 className="text-xl sm:text-2xl md:text-3xl mb-4 text-white great-vibes text-center">{title}</h3>
+    <h3 className="text-xl sm:text-2xl md:text-3xl mb-4 text-white great-vibes text-center">
+      {title}
+    </h3>
     <div className="text-left" role="list">
       <PriceRow isHeader price="Kratka/Srednja/Duga/Extra duga" />
       <ul className="space-y-1 sm:space-y-2">
@@ -90,7 +105,7 @@ const PricingSection = ({ title, items }) => (
   </div>
 );
 
-// Glavna komponenta
+// Main component
 export default function Pricing() {
   return (
     <section
@@ -106,7 +121,7 @@ export default function Pricing() {
         Cenovnik
       </h2>
 
-      {/* Pozadinska slika */}
+      {/* Background image */}
       <Image
         src="/background-images/butterfly_1_white.svg"
         alt=""
@@ -116,14 +131,41 @@ export default function Pricing() {
         role="presentation"
       />
 
-      {/* Dekorativni leptiri */}
+      {/* Decorative butterflies */}
       {[
-        { position: 'top-50 left-50', opacity: 'opacity-50', rotate: '-rotate-[15deg]', margin: '-ml-5 sm:-ml-10 -mt-5 sm:-mt-10', size: { md: 140 } },
-        { position: 'top-20 right-30', opacity: 'opacity-35', rotate: 'rotate-[25deg]', margin: '-mr-5 sm:-mr-10 -mt-4 sm:-mt-8', size: { md: 120 } },
-        { position: 'bottom-10 left-10', opacity: 'opacity-20', rotate: 'rotate-[45deg]', margin: '-mb-5 sm:-mb-10 -ml-4 sm:-ml-8', size: { md: 160 } },
-        { position: 'bottom-0 right-0', opacity: 'opacity-20', rotate: '-rotate-[30deg]', margin: '-mb-4 sm:-mb-8 -mr-4 sm:-mr-8', size: { md: 130 } },
+        {
+          position: "top-50 left-50",
+          opacity: "opacity-50",
+          rotate: "-rotate-[15deg]",
+          margin: "-ml-5 sm:-ml-10 -mt-5 sm:-mt-10",
+          size: { md: 140 },
+        },
+        {
+          position: "top-20 right-30",
+          opacity: "opacity-35",
+          rotate: "rotate-[25deg]",
+          margin: "-mr-5 sm:-mr-10 -mt-4 sm:-mt-8",
+          size: { md: 120 },
+        },
+        {
+          position: "bottom-10 left-10",
+          opacity: "opacity-20",
+          rotate: "rotate-[45deg]",
+          margin: "-mb-5 sm:-mb-10 -ml-4 sm:-ml-8",
+          size: { md: 160 },
+        },
+        {
+          position: "bottom-0 right-0",
+          opacity: "opacity-20",
+          rotate: "-rotate-[30deg]",
+          margin: "-mb-4 sm:-mb-8 -mr-4 sm:-mr-8",
+          size: { md: 130 },
+        },
       ].map((butterfly, index) => (
-        <div key={index} className={`hidden md:block absolute ${butterfly.position} z-0`}>
+        <div
+          key={index}
+          className={`hidden md:block absolute ${butterfly.position} z-0`}
+        >
           <Image
             src="/background-images/butterfly_1_white.svg"
             alt=""
@@ -136,11 +178,15 @@ export default function Pricing() {
         </div>
       ))}
 
-      {/* Sadržaj cenovnika */}
+      {/* Pricing content */}
       <div className="relative z-10 w-full max-w-[90%] sm:max-w-3xl md:max-w-4xl mx-auto text-white">
         <div className="space-y-6 sm:space-y-8">
           {pricingData.map((section, index) => (
-            <PricingSection key={index} title={section.title} items={section.items} />
+            <PricingSection
+              key={index}
+              title={section.title}
+              items={section.items}
+            />
           ))}
         </div>
       </div>
